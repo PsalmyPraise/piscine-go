@@ -1,1 +1,1 @@
-ls -utpm
+ls -1 -u -t -p | grep -v '^\.' | paste -sd,
