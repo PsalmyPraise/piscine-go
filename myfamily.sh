@@ -1,0 +1,1 @@
+curl -s curl https://acad.learn2earn.ng/assets/superhero/all.json -r ".[] | select(.id == env.Hero_ID) | .appearance.relatives"
