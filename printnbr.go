@@ -10,5 +10,5 @@ func PrintNbr(n int) {
 	if n >= 10 {
 		PrintNbr(n / 10)
 	}
-	z01.PrintRune('0' + n%10)
+	z01.PrintRune(rune('0' + n%10))
 }
