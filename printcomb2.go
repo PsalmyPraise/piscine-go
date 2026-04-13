@@ -3,22 +3,27 @@ package piscine
 import "github.com/01-edu/z01"
 
 func PrintComb2() {
-	a := 0
-	for a <= 98 {
-		b := a + 1
-		for b <= 99 {
-			z01.PrintRune(rune('0' + a/10))
-			z01.PrintRune(rune('0' + a%10))
-			z01.PrintRune(' ')
-			z01.PrintRune(rune('0' + b/10))
-			z01.PrintRune(rune('0' + b%10))
-			if a != 98 || b != 99 {
-				z01.PrintRune(',')
-				z01.PrintRune(' ')
+	for a := '0'; a <= '9'; a++ {
+		for b := '0'; b <= '9'; b++ {
+			for c := '0'; c <= '9'; c++ {
+				for d := '0'; d <= '9'; d++ {
+					// Logic: (First number AB) must be less than (Second number CD)
+					if a < c || (a == c && b < d) {
+						z01.PrintRune(a)
+						z01.PrintRune(b)
+						z01.PrintRune(' ')
+						z01.PrintRune(c)
+						z01.PrintRune(d)
+
+						// Check if it is NOT the very last combination (98 99)
+						if !(a == '9' && b == '8' && c == '9' && d == '9') {
+							z01.PrintRune(',')
+							z01.PrintRune(' ')
+						}
+					}
+				}
 			}
-			b++
 		}
-		a++
 	}
 	z01.PrintRune('\n')
 }
