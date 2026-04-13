@@ -3,10 +3,8 @@ package main
 import "github.com/01-edu/z01"
 
 func main() {
-	letter := 'a'
-	for letter <= 'z' {
-		z01.PrintRune(letter)
-		letter++
+	for c := 'a'; c <= 'z'; c++ {
+		z01.PrintRune(c)
 	}
 	z01.PrintRune('\n')
 }
