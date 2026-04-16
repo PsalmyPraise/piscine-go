@@ -8,5 +8,4 @@ func RecursiveFactorial(nb int) int {
 		return 1
 	}
 	result := nb * RecursiveFactorial(nb-1)
-
 }
