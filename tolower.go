@@ -1,10 +1,10 @@
 package piscine
 
-func ToUpper(s string) string {
+func ToLower(s string) string {
 	result := ""
 	for _, r := range s {
-		if r >= 'a' && r <= 'z' {
-			r -= 32
+		if r >= 'A' && r <= 'Z' {
+			r += 32
 		}
 		result += string(r)
 	}
