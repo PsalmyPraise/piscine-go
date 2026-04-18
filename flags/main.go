@@ -1,15 +1,14 @@
 package main
 
 import (
-	"fmt"
 	"os"
 
 	"github.com/01-edu/z01"
 )
 
 func printStr(s string) {
-	for _, c := range s {
-		z01.PrintRune(c)
+	for i := 0; i < len(s); i++ {
+		z01.PrintRune(rune(s[i]))
 	}
 }
 
@@ -20,60 +19,55 @@ func printHelp() {
 	printStr("  -o\t This flag will behave like a boolean, if it is called it will order the argument.\n")
 }
 
-func sortString(s string) string {
-	chars := []rune(s)
-	for i := 0; i < len(chars); i++ {
-		for j := 0; j < len(chars)-1-i; j++ {
-			if chars[j] > chars[j+1] {
-				chars[j], chars[j+1] = chars[j+1], chars[j]
-			}
-		}
-	}
-	return string(chars)
-}
-
-func hasPrefix(s, prefix string) bool {
-	if len(s) < len(prefix) {
-		return false
-	}
-	return s[:len(prefix)] == prefix
-}
-
 func main() {
 	args := os.Args[1:]
+	insertStr := ""
+	baseStr := ""
+	shouldOrder := false
+	showHelp := false
 
-	if len(args) == 0 {
+	for _, arg := range args {
+		if arg == "--help" || arg == "-h" {
+			showHelp = true
+		} else if len(arg) >= 9 && arg[:9] == "--insert=" {
+			insertStr = arg[9:]
+		} else if len(arg) >= 3 && arg[:3] == "-i=" {
+			insertStr = arg[3:]
+		} else if arg == "--order" || arg == "-o" {
+			shouldOrder = true
+		} else {
+			baseStr = arg
+		}
+	}
+
+	if showHelp {
 		printHelp()
 		return
 	}
 
-	insert := ""
-	order := false
-	str := ""
+	// Combine strings into a byte slice
+	combined := []byte(baseStr + insertStr)
 
-	for _, arg := range args {
-		if arg == "--help" || arg == "-h" {
-			printHelp()
-			return
-		} else if hasPrefix(arg, "--insert=") {
-			insert = arg[len("--insert="):]
-		} else if hasPrefix(arg, "-i=") {
-			insert = arg[len("-i="):]
-		} else if arg == "--insert" || arg == "-i" {
-			printHelp()
-			return
-		} else if arg == "--order" || arg == "-o" {
-			order = true
-		} else {
-			str = arg
+	// Sort using bytes
+	if shouldOrder {
+		res := []byte(combined)
+		for i := 0; i < len(res)-1; i++ {
+			for j := i + 1; j < len(res); j++ {
+				if res[i] > res[j] {
+					res[i], res[j] = res[j], res[i]
+				}
+			}
 		}
+		// Output byte by byte
+		for i := 0; i < len(res); i++ {
+			z01.PrintRune(rune(res[i]))
+		}
+		z01.PrintRune('\n')
+		return
 	}
 
-	result := str + insert
-
-	if order {
-		result = sortString(result)
+	for i := 0; i < len(combined); i++ {
+		z01.PrintRune(rune(combined[i]))
 	}
-
-	fmt.Println(result)
+	z01.PrintRune('\n')
 }
