@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 )
 
 func printHelp() {
@@ -25,6 +24,13 @@ func sortString(s string) string {
 	return string(chars)
 }
 
+func hasPrefix(s, prefix string) bool {
+	if len(s) < len(prefix) {
+		return false
+	}
+	return s[:len(prefix)] == prefix
+}
+
 func main() {
 	args := os.Args[1:]
 
@@ -41,8 +47,8 @@ func main() {
 		if arg == "--help" || arg == "-h" {
 			printHelp()
 			return
-		} else if strings.HasPrefix(arg, "--insert=") {
-			insert = strings.TrimPrefix(arg, "--insert=")
+		} else if hasPrefix(arg, "--insert=") {
+			insert = arg[len("--insert="):]
 		} else if arg == "--insert" || arg == "-i" {
 			printHelp()
 			return
