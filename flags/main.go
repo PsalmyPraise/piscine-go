@@ -3,10 +3,21 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
+func printStr(s string) {
+	for _, c := range s {
+		z01.PrintRune(c)
+	}
+}
+
 func printHelp() {
-	fmt.Printf("--insert\n  -i\t This flag inserts the string into the string passed as argument.\n--order\n  -o\t This flag will behave like a boolean, if it is called it will order the argument.\n")
+	printStr("--insert\n")
+	printStr("  -i\t This flag inserts the string into the string passed as argument.\n")
+	printStr("--order\n")
+	printStr("  -o\t This flag will behave like a boolean, if it is called it will order the argument.\n")
 }
 
 func sortString(s string) string {
