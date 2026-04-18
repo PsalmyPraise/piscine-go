@@ -1,72 +1,84 @@
 package main
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/01-edu/z01"
 )
 
-func printStr(s string) {
-	for i := 0; i < len(s); i++ {
-		z01.PrintRune(rune(s[i]))
-	}
-}
-
-func printHelp() {
-	printStr("--insert\n  -i\n\t This flag inserts the string into the string passed as argument.\n")
-	printStr("--order\n   -o\n\t This flag will behave like a boolean, if it is called it will order the argument.\n")
-}
-
 func main() {
 	args := os.Args[1:]
 
-	if len(args) == 0 {
+	// 1. Check for Help or No Arguments
+	if len(args) == 0 || containsHelp(args) {
 		printHelp()
 		return
 	}
 
-	insertStr := ""
-	shouldOrder := false
-	baseStr := ""
-	showHelp := false
+	var strToProcess string
+	var insertStr string
+	orderFlag := false
 
+	// 2. Parse Arguments
 	for _, arg := range args {
-		if arg == "-h" || arg == "--help" {
-			showHelp = true
-		} else if len(arg) >= 9 && arg[:9] == "--insert=" {
+		if hasPrefix(arg, "--insert=") {
 			insertStr = arg[9:]
-		} else if len(arg) >= 3 && arg[:3] == "-i=" {
+		} else if hasPrefix(arg, "-i=") {
 			insertStr = arg[3:]
 		} else if arg == "--order" || arg == "-o" {
-			shouldOrder = true
+			orderFlag = true
 		} else {
-			baseStr = arg
+			// If it's not a flag, it's the main string to process
+			strToProcess = arg
 		}
 	}
 
-	if showHelp {
-		printHelp()
-		return
+	// 3. Process Logic
+	result := strToProcess + insertStr
+
+	if orderFlag {
+		result = sortASCII(result)
 	}
 
-	// Combine strings into a byte slice
-	combined := baseStr + insertStr
-	res := []byte(combined)
+	// 4. Output
+	fmt.Println(result)
+}
 
-	// Sort using bytes
-	if shouldOrder {
-		for i := 0; i < len(res)-1; i++ {
-			for j := i + 1; j < len(res); j++ {
-				if res[i] > res[j] {
-					res[i], res[j] = res[j], res[i]
-				}
+// Helper: Manual prefix check
+func hasPrefix(s, prefix string) bool {
+	return len(s) >= len(prefix) && s[0:len(prefix)] == prefix
+}
+
+// Helper: Check for help flags
+func containsHelp(args []string) bool {
+	for _, a := range args {
+		if a == "--help" || a == "-h" {
+			return true
+		}
+	}
+	return false
+}
+
+// Helper: Sort string by ASCII
+func sortASCII(s string) string {
+	r := []rune(s)
+	for i := 0; i < len(r); i++ {
+		for j := i + 1; j < len(r); j++ {
+			if r[i] > r[j] {
+				r[i], r[j] = r[j], r[i]
 			}
 		}
 	}
+	return string(r)
+}
 
-	// Output byte by byte
-	for i := 0; i < len(res); i++ {
-		z01.PrintRune(rune(res[i]))
-	}
-	z01.PrintRune('\n')
+// Helper: Print formatted help message
+func printHelp() {
+	fmt.Println("--insert")
+	fmt.Println("  -i")
+	fmt.Println("\t This flag inserts the string into the string passed as argument.")
+	fmt.Println("--order")
+	fmt.Println("  -o")
+	fmt.Println("\t This flag will behave like a boolean, if it is called it will order the argument.")
 }
