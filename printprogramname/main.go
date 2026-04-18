@@ -8,7 +8,13 @@ import (
 
 func main() {
 	name := os.Args[0]
-	for _, c := range name {
+	start := 0
+	for i, c := range name {
+		if c == '/' {
+			start = i + 1
+		}
+	}
+	for _, c := range name[start:] {
 		z01.PrintRune(c)
 	}
 	z01.PrintRune('\n')
