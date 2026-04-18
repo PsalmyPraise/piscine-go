@@ -13,21 +13,25 @@ func printStr(s string) {
 }
 
 func printHelp() {
-	printStr("--insert\n")
-	printStr("  -i\t This flag inserts the string into the string passed as argument.\n")
-	printStr("--order\n")
-	printStr("  -o\t This flag will behave like a boolean, if it is called it will order the argument.\n")
+	printStr("--insert\n  -i\n\t This flag inserts the string into the string passed as argument.\n")
+	printStr("--order\n   -o\n\t This flag will behave like a boolean, if it is called it will order the argument.\n")
 }
 
 func main() {
 	args := os.Args[1:]
+
+	if len(args) == 0 {
+		printHelp()
+		return
+	}
+
 	insertStr := ""
-	baseStr := ""
 	shouldOrder := false
+	baseStr := ""
 	showHelp := false
 
 	for _, arg := range args {
-		if arg == "--help" || arg == "-h" {
+		if arg == "-h" || arg == "--help" {
 			showHelp = true
 		} else if len(arg) >= 9 && arg[:9] == "--insert=" {
 			insertStr = arg[9:]
@@ -46,11 +50,11 @@ func main() {
 	}
 
 	// Combine strings into a byte slice
-	combined := []byte(baseStr + insertStr)
+	combined := baseStr + insertStr
+	res := []byte(combined)
 
 	// Sort using bytes
 	if shouldOrder {
-		res := []byte(combined)
 		for i := 0; i < len(res)-1; i++ {
 			for j := i + 1; j < len(res); j++ {
 				if res[i] > res[j] {
@@ -58,16 +62,11 @@ func main() {
 				}
 			}
 		}
-		// Output byte by byte
-		for i := 0; i < len(res); i++ {
-			z01.PrintRune(rune(res[i]))
-		}
-		z01.PrintRune('\n')
-		return
 	}
 
-	for i := 0; i < len(combined); i++ {
-		z01.PrintRune(rune(combined[i]))
+	// Output byte by byte
+	for i := 0; i < len(res); i++ {
+		z01.PrintRune(rune(res[i]))
 	}
 	z01.PrintRune('\n')
 }
