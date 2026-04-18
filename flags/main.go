@@ -49,6 +49,8 @@ func main() {
 			return
 		} else if hasPrefix(arg, "--insert=") {
 			insert = arg[len("--insert="):]
+		} else if hasPrefix(arg, "-i=") {
+			insert = arg[len("-i="):]
 		} else if arg == "--insert" || arg == "-i" {
 			printHelp()
 			return
