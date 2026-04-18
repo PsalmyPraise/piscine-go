@@ -6,10 +6,7 @@ import (
 )
 
 func printHelp() {
-	fmt.Print("--insert\n")
-	fmt.Print("  -i\t This flag inserts the string into the string passed as argument.\n")
-	fmt.Print("--order\n")
-	fmt.Print("  -o\t This flag will behave like a boolean, if it is called it will order the argument.\n")
+	fmt.Printf("--insert\n  -i\t This flag inserts the string into the string passed as argument.\n--order\n  -o\t This flag will behave like a boolean, if it is called it will order the argument.\n")
 }
 
 func sortString(s string) string {
