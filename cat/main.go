@@ -2,15 +2,23 @@ package main
 
 import (
 	"bufio"
-	"fmt"
 	"io"
 	"os"
+
+	"github.com/01-edu/z01"
 )
+
+func printStr(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
+}
 
 func printReader(r io.Reader) {
 	scanner := bufio.NewScanner(r)
 	for scanner.Scan() {
-		fmt.Println(scanner.Text())
+		printStr(scanner.Text())
 	}
 }
 
@@ -22,7 +30,7 @@ func main() {
 	for _, filename := range os.Args[1:] {
 		file, err := os.Open(filename)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "ERROR: %v\n", err)
+			printStr("ERROR: " + err.Error())
 			os.Exit(1)
 		}
 		defer file.Close()
