@@ -3,12 +3,19 @@ package main
 import (
 	"fmt"
 	"os"
-	"strconv"
 )
+
+func atoi(s string) int {
+	n := 0
+	for _, r := range s {
+		n = n*10 + int(r-'0')
+	}
+	return n
+}
 
 func main() {
 	args := os.Args[1:]
-	n, _ := strconv.Atoi(args[1])
+	n := atoi(args[1])
 	files := args[2:]
 	multiple := len(files) > 1
 	exitCode := 0
