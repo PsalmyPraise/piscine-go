@@ -15,8 +15,19 @@ func setPoint(ptr *point) {
 func main() {
 	points := &point{}
 	setPoint(points)
-	msg := []rune{'x', ' ', '=', ' ', '4', '2', ',', ' ', 'y', ' ', '=', ' ', '2', '1', '\n'}
-	for _, r := range msg {
-		z01.PrintRune(r)
-	}
+	z01.PrintRune('x')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+	z01.PrintRune(rune('0' + points.x/10))
+	z01.PrintRune(rune('0' + points.x%10))
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	z01.PrintRune('y')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+	z01.PrintRune(rune('0' + points.y/10))
+	z01.PrintRune(rune('0' + points.y%10))
+	z01.PrintRune('\n')
 }
