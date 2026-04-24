@@ -15,7 +15,8 @@ func setPoint(ptr *point) {
 func main() {
 	points := &point{}
 	setPoint(points)
-	for _, r := range "x = 42, y = 21\n" {
+	msg := []rune{'x', ' ', '=', ' ', '4', '2', ',', ' ', 'y', ' ', '=', ' ', '2', '1', '\n'}
+	for _, r := range msg {
 		z01.PrintRune(r)
 	}
 }
