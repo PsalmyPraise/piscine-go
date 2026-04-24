@@ -19,15 +19,9 @@ func main() {
 	files := args[2:]
 	multiple := len(files) > 1
 	exitCode := 0
+	first := true
 
-	for i, filename := range files {
-		if multiple {
-			if i > 0 {
-				fmt.Printf("\n")
-			}
-			fmt.Printf("==> %s <==\n", filename)
-		}
-
+	for _, filename := range files {
 		file, err := os.Open(filename)
 		if err != nil {
 			fmt.Printf("%v\n", err)
@@ -41,6 +35,14 @@ func main() {
 			exitCode = 1
 			file.Close()
 			continue
+		}
+
+		if multiple {
+			if !first {
+				fmt.Printf("\n")
+			}
+			fmt.Printf("==> %s <==\n", filename)
+			first = false
 		}
 
 		size := info.Size()
