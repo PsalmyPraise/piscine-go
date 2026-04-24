@@ -5,57 +5,66 @@ import (
 	"os"
 )
 
-func atoi(s string) int {
-	n := 0
-	for _, r := range s {
-		n = n*10 + int(r-'0')
-	}
-	return n
-}
-
 func main() {
 	args := os.Args[1:]
-	n := atoi(args[1])
+
+	// 1. Basic validation: We need -c, a value, and at least one file
+	if len(args) < 3 || args[0] != "-c" {
+		return
+	}
+
+	// 2. Parse the offset value (e.g., "4" from -c 4)
+	offsetVal := 0
+	fmt.Sscanf(args[1], "%d", &offsetVal)
+
 	files := args[2:]
-	multiple := len(files) > 1
-	exitCode := 0
-	first := true
+	exitStatus := 0
 
-	for _, filename := range files {
-		file, err := os.Open(filename)
+	for i, fileName := range files {
+		file, err := os.Open(fileName)
+		// Handle Error Cases
 		if err != nil {
-			fmt.Printf("%v\n", err)
-			exitCode = 1
-			continue
-		}
-
-		info, err := file.Stat()
-		if err != nil {
-			fmt.Printf("%v\n", err)
-			exitCode = 1
-			file.Close()
-			continue
-		}
-
-		if multiple {
-			if !first {
+			fmt.Printf("%s\n", err.Error())
+			exitStatus = 1
+			// If it's not the last file and there are more coming,
+			// we might need a newline depending on the specific test runner
+			if i < len(files)-1 {
 				fmt.Printf("\n")
 			}
-			fmt.Printf("==> %s <==\n", filename)
-			first = false
+			continue
 		}
 
-		size := info.Size()
-		offset := size - int64(n)
-		if offset < 0 {
-			offset = 0
+		// Header Logic: Only if more than one file is provided
+		if len(files) > 1 {
+			fmt.Printf("==> %s <==\n", fileName)
 		}
 
-		buf := make([]byte, size-offset)
-		file.ReadAt(buf, offset)
-		fmt.Printf("%s", buf)
+		// 3. Jump to the end of the file (The "Tail" part)
+		stats, _ := file.Stat()
+		fileSize := stats.Size()
+
+		startPos := fileSize - int64(offsetVal)
+		if startPos < 0 {
+			startPos = 0
+		}
+
+		// Seek moves the "read pointer" to our calculated position
+		file.Seek(startPos, 0)
+
+		// 4. Read and Print the remaining content
+		buffer := make([]byte, offsetVal)
+		n, _ := file.Read(buffer)
+		fmt.Printf("%s", string(buffer[:n]))
+
+		// 5. Newline between files (but not after the last one)
+		if i < len(files)-1 {
+			fmt.Printf("\n")
+		}
+
 		file.Close()
 	}
 
-	os.Exit(exitCode)
+	if exitStatus != 0 {
+		os.Exit(exitStatus)
+	}
 }
