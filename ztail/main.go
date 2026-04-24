@@ -8,63 +8,53 @@ import (
 func main() {
 	args := os.Args[1:]
 
-	// 1. Basic validation: We need -c, a value, and at least one file
 	if len(args) < 3 || args[0] != "-c" {
 		return
 	}
 
-	// 2. Parse the offset value (e.g., "4" from -c 4)
-	offsetVal := 0
-	fmt.Sscanf(args[1], "%d", &offsetVal)
+	var offset int
+	fmt.Sscanf(args[1], "%d", &offset)
 
 	files := args[2:]
-	exitStatus := 0
+	hasError := false
+	printedSomething := false
 
-	for i, fileName := range files {
+	for _, fileName := range files {
 		file, err := os.Open(fileName)
-		// Handle Error Cases
 		if err != nil {
-			fmt.Printf("%s\n", err.Error())
-			exitStatus = 1
-			// If it's not the last file and there are more coming,
-			// we might need a newline depending on the specific test runner
-			if i < len(files)-1 {
-				fmt.Printf("\n")
-			}
+			// Print error without extra leading newlines
+			fmt.Printf("%v\n", err)
+			hasError = true
+			printedSomething = true
 			continue
 		}
 
-		// Header Logic: Only if more than one file is provided
+		// If we've already printed an error or another file,
+		// we need a newline BEFORE the next header.
 		if len(files) > 1 {
+			if printedSomething {
+				fmt.Printf("\n")
+			}
 			fmt.Printf("==> %s <==\n", fileName)
 		}
 
-		// 3. Jump to the end of the file (The "Tail" part)
 		stats, _ := file.Stat()
-		fileSize := stats.Size()
-
-		startPos := fileSize - int64(offsetVal)
-		if startPos < 0 {
-			startPos = 0
+		size := stats.Size()
+		start := size - int64(offset)
+		if start < 0 {
+			start = 0
 		}
 
-		// Seek moves the "read pointer" to our calculated position
-		file.Seek(startPos, 0)
-
-		// 4. Read and Print the remaining content
-		buffer := make([]byte, offsetVal)
-		n, _ := file.Read(buffer)
-		fmt.Printf("%s", string(buffer[:n]))
-
-		// 5. Newline between files (but not after the last one)
-		if i < len(files)-1 {
-			fmt.Printf("\n")
-		}
+		file.Seek(start, 0)
+		data := make([]byte, offset)
+		n, _ := file.Read(data)
+		os.Stdout.Write(data[:n])
 
 		file.Close()
+		printedSomething = true
 	}
 
-	if exitStatus != 0 {
-		os.Exit(exitStatus)
+	if hasError {
+		os.Exit(1)
 	}
 }
