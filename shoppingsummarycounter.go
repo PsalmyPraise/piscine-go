@@ -2,20 +2,22 @@ package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
 	summary := map[string]int{}
-	word := "" // ✅ fixed name
+	word := ""
 
 	for _, ch := range str {
-		if ch == ' ' { // ✅ fixed empty rune
+		if ch == ' ' {
+			// only count it if word actually has something
 			if word != "" {
 				summary[word]++
-				word = ""
+				word = "" // reset for next word
 			}
 		} else {
+			// build the word character by character
 			word += string(ch)
 		}
 	}
 
-	// catch the last word (no space after it)
+	// catch the very last word (no space after it)
 	if word != "" {
 		summary[word]++
 	}
