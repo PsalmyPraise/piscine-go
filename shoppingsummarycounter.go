@@ -1,14 +1,24 @@
 package piscine
 
-import "strings"
-
 func ShoppingSummaryCounter(str string) map[string]int {
-	count := make(map[string]int)
+	summary := map[string]int{}
+	word := "" // ✅ fixed name
 
-	words := strings.Fields(str)
-
-	for _, word := range words {
-		count[word]++
+	for _, ch := range str {
+		if ch == ' ' { // ✅ fixed empty rune
+			if word != "" {
+				summary[word]++
+				word = ""
+			}
+		} else {
+			word += string(ch)
+		}
 	}
-	return count
+
+	// catch the last word (no space after it)
+	if word != "" {
+		summary[word]++
+	}
+
+	return summary
 }
