@@ -1,26 +1,22 @@
 package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
-	summary := map[string]int{}
+	result := make(map[string]int)
+
 	word := ""
 
-	for _, ch := range str {
-		if ch == ' ' {
-			// only count it if word actually has something
-			if word != "" {
-				summary[word]++
-				word = "" // reset for next word
-			}
+	for i := 0; i < len(str); i++ {
+		if str[i] == ' ' {
+			// store current word (even if empty)
+			result[word]++
+			word = ""
 		} else {
-			// build the word character by character
-			word += string(ch)
+			word += string(str[i])
 		}
 	}
 
-	// catch the very last word (no space after it)
-	if word != "" {
-		summary[word]++
-	}
+	// add last word after loop
+	result[word]++
 
-	return summary
+	return result
 }
