@@ -3,22 +3,25 @@ package piscine
 import "fmt"
 
 func DealAPackOfCards(deck []int) {
-	players := 4
-	cardsPerPlayer := len(deck) / players
+	cardsPerPlayer := len(deck) / 4 // 12 / 4 = 3
 
-	for i := 0; i < players; i++ {
-		start := i * cardsPerPlayer
-		end := start + cardsPerPlayer
-		hand := deck[start:end]
+	for player := 1; player <= 4; player++ {
 
-		fmt.Printf("Player %d: ", i+1)
-		for j, card := range hand {
-			if j < len(hand)-1 {
-				fmt.Printf("%d, ", card)
-			} else {
-				fmt.Printf("%d", card)
+		// find where this player's cards start
+		start := (player - 1) * cardsPerPlayer
+
+		// print the player label
+		fmt.Printf("Player %d: ", player)
+
+		// print their 3 cards
+		for i := 0; i < cardsPerPlayer; i++ {
+			if i > 0 {
+				fmt.Printf(", ") // comma before every card except the first
 			}
+			fmt.Printf("%d", deck[start+i])
 		}
-		fmt.Println()
+
+		// move to next line
+		fmt.Printf("\n")
 	}
 }
